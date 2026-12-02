@@ -26,7 +26,7 @@ Hands-on experience in a simulated Security Operations Center environment. Inves
 https://tryhackme.com/soc-sim/public-summary/4341dc50e2415b953b73922aba2eb962bf6dd48bfa32fe2efe5fe1c1f3cf3b3c958916ff0086aa68832346622ceffa82
 
 ![SOC Simulator Run 2 - Results](Screenshot_20261202-183831.png)
-![SOC Simulator Run 2 - Victory](Screenshot_20261202-183851.png)
+![SOC Simulator Run 2 - Victory](Screenshot_20261202-193344.png)
 
 ---
 
