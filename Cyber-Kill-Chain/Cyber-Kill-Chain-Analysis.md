@@ -67,7 +67,9 @@ It also improved my knowledge of threat analysis, attack detection, and defensiv
 **Status:** Practical Completed
 
 ## 8. Evidence
+## 8. Evidence
 
+![Cyber Kill Chain Practical Evidence](Screenshot%202026-12-03%20221452.png)
 See the accompanying screenshot in this folder.
 
 ## 9. References
