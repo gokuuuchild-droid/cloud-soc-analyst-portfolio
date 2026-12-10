@@ -22,6 +22,8 @@ After gaining initial access, the attacker attempts to explore the internal netw
 Key phases:
 - Pivoting
 - Discovery
+- UKC-Scenario-1.png
+UKC-Scenario-2.png
 - Privilege Escalation
 - Execution
 - Credential Access
