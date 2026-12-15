@@ -1,0 +1,120 @@
+# TryHackMe - Phishing Analysis: Real-World Email Investigation
+
+## 1. Overview
+
+This report documents the completion of the TryHackMe Phishing Analysis room, focusing on identifying phishing techniques and analyzing suspicious email samples.
+
+The exercises provided practical exposure to social engineering tactics, suspicious links, tracking mechanisms, credential harvesting attempts, and attachment manipulation.
+
+**Platform:** TryHackMe  
+**Room:** Phishing Analysis  
+**Category:** Security Operations (SOC) / Email Security  
+**Focus:** Phishing Detection and Email Investigation  
+**Status:** Completed
+
+---
+
+## 2. Learning Objectives
+
+The primary objectives of this investigation were:
+
+- Identify common social engineering techniques.
+- Recognize suspicious email characteristics and phishing indicators.
+- Analyze manipulated URLs and tracking pixels.
+- Understand credential harvesting techniques.
+- Identify suspicious email attachments and document-related threats.
+- Develop practical phishing investigation skills.
+
+## 3. Investigation Tasks
+
+The room consisted of the following practical exercises:
+
+| Task | Investigation Scenario |
+|---|---|
+| Task 1 | Introduction to Phishing Analysis |
+| Task 2 | Cancel Your Order |
+| Task 3 | Track Your Package |
+| Task 4 | Download Document Here |
+| Task 5 | Your Account Is on Hold |
+| Task 6 | Your Recent Purchase |
+| Task 7 | Scheduled Shipment |
+| Task 8 | Conclusion |
+
+These scenarios provided exposure to common phishing themes involving order cancellations, package tracking, document downloads, account notifications, purchase confirmations, and shipment updates.
+
+## 4. Key Security Concepts
+
+### A. Social Engineering
+Attackers use familiar situations and convincing messages to influence users into taking unsafe actions.
+
+### B. Suspicious Links
+Phishing emails may contain misleading URLs designed to imitate legitimate websites.
+
+### C. Tracking Pixels
+Tracking pixels can be used to collect information about email interactions, such as whether an email has been opened.
+
+### D. Credential Harvesting
+Fraudulent login pages may imitate legitimate services to trick users into submitting their credentials.
+
+### E. Attachment Manipulation
+Email attachments can be used to deliver suspicious documents or encourage unsafe interactions.
+
+## 5. SOC Analyst Investigation Methodology
+
+A security analyst should follow a structured approach when investigating suspicious emails:
+
+1. Review the sender's email address and domain.
+2. Examine email headers and authentication results.
+3. Analyze the email subject and message body.
+4. Identify suspicious URLs and domain mismatches.
+5. Inspect attachment names and file types safely.
+6. Identify social engineering indicators.
+7. Document findings and preserve relevant evidence.
+8. Determine the appropriate security response.
+
+## 6. Security Recommendations
+
+- Never enter credentials through unverified email links.
+- Verify unexpected account and shipment notifications through official channels.
+- Treat unexpected attachments with caution.
+- Use multi-factor authentication (MFA).
+- Implement email security controls such as SPF, DKIM, and DMARC.
+- Report suspicious emails to the security team.
+- Use safe analysis environments when investigating potentially malicious samples.
+
+## 7. Skills Developed
+
+Through this practical room, I strengthened my understanding of:
+
+- Phishing Email Analysis
+- Social Engineering Detection
+- Email Security Awareness
+- URL and Domain Inspection
+- Credential Harvesting Detection
+- Attachment Security
+- SOC Investigation Methodology
+- Security Incident Documentation
+
+## 8. Final Analyst Assessment
+
+This room provided practical exposure to different phishing email scenarios and demonstrated how attackers can use familiar business communications to make suspicious messages appear legitimate.
+
+The exercises strengthened my ability to recognize phishing indicators and understand the investigation process used by SOC analysts.
+
+**Investigation Status:** Completed  
+**Learning Outcome:** Successfully completed all eight room tasks.
+
+*Note: This report documents the completed learning exercises. Specific email headers, domains, URLs, attachment hashes, and individual sample verdicts are not included because they were not recorded in the available investigation notes.*
+
+## 9. Conclusion
+
+Phishing remains an important security concern for organizations. Effective email analysis requires attention to sender identity, message content, URLs, attachments, and social engineering techniques.
+
+Completing this room represents another step in my cybersecurity learning journey toward becoming a Cloud Security Analyst.
+
+---
+
+**Author:** Cybersecurity Student | Aspiring Cloud Security Analyst  
+**Platform:** TryHackMe  
+**Portfolio:** Cloud SOC Analyst Portfolio  
+**Repository:** https://github.com/gokuuuchild-droid/cloud-soc-analyst-portfolio
