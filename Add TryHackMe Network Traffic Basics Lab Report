@@ -1,0 +1,175 @@
+Network Traffic Basics - TryHackMe Room Report
+Room Information
+Field	Details
+Platform	TryHackMe
+Room	Network Traffic Basics
+Room status	Completed: 100%
+Estimated room time	60 minutes
+Focus area	Blue Team / SOC / Network Security
+Portfolio track	Cloud Security Analyst
+Learner portfolio: GitHub Profile
+Portfolio repository: Cloud SOC Analyst Portfolio
+TryHackMe room: Network Traffic Basics
+1. Introduction
+Network Traffic Analysis (NTA) is the process of observing and examining communications travelling across a network. It helps security teams understand how systems communicate, identify unusual activity, and investigate possible security incidents.
+
+For a Blue Team or SOC analyst, network visibility is important because suspicious activity may appear in DNS requests, web traffic, connection patterns, or communication between internal systems.
+
+This room introduced the purpose of network traffic analysis, the types of traffic that can be observed, network traffic sources and flows, and methods used to collect and inspect traffic.
+2. Task 1: Introduction
+The introductory task established the role of network traffic analysis in defensive security.
+
+Key points:
+- Network communications can provide useful evidence during security investigations.
+- Analysts need visibility into traffic between endpoints, internal systems, and external destinations.
+- Network data can help validate alerts and support incident timelines.
+- Network monitoring works alongside endpoint telemetry, authentication logs, and SIEM alerts.
+3. Task 2: What Is the Purpose of Network Traffic Analysis?
+Network Traffic Analysis helps defenders understand and investigate network activity.
+Main purposes
+- Threat detection: Identify suspicious or unexpected network communication.
+- Incident investigation: Review traffic evidence to understand an event.
+- Threat hunting: Search for patterns that may not have generated an alert.
+- Visibility: Understand which systems communicate and which services they use.
+- Troubleshooting: Help identify unusual or failed network communication.
+- Policy monitoring: Check whether network activity follows organizational security rules.
+Examples of suspicious patterns
+- Repeated connections to an unfamiliar external destination.
+- Unexpected DNS queries or unusual DNS record usage.
+- Unexpected outbound data transfers.
+- Connections to services or ports that are not normally used by a host.
+- Repeated periodic communication that may require beaconing investigation.
+An unusual pattern is an investigation lead, not automatic proof of compromise. Analysts should validate it with additional evidence.
+4. Task 3: What Network Traffic Can We Observe?
+Network traffic can be examined at different levels of detail.
+Common traffic and protocol information
+Traffic / protocol	What an analyst may observe
+DNS	Queried domains, record types, response addresses, query frequency
+HTTP	Requests, response codes, headers, and unencrypted content
+HTTPS / TLS	Connection metadata and TLS information; encrypted content is not normally readable without authorized inspection or endpoint-side evidence
+TCP	Ports, connection setup, sequence information, retransmissions
+UDP	Source and destination ports, datagram traffic
+SMB	File-sharing communication and related network activity
+ARP	Local network address-resolution activity
+TCP/IP model
+Layer	Examples	Investigation focus
+Application	HTTP, DNS	Requests, responses, domains, application data
+Transport	TCP, UDP	Ports, connections, session information
+Internet	IP	Source/destination IPs and packet routing
+Link	Ethernet, ARP	MAC addresses and local network communication
+Understanding the layers helps an analyst interpret what a packet capture can and cannot show.
+DNS tunneling and beaconing
+DNS is normally used to resolve domain names. Unusual DNS behavior can sometimes be associated with tunneling or command-and-control activity.
+
+Things to investigate include:
+- Repeated queries to an unfamiliar domain.
+- Long or unusual subdomain strings.
+- Unexpected TXT record queries.
+- Repeated communication at regular intervals.
+Analysts should correlate DNS evidence with endpoint, firewall, proxy, and other available logs before drawing a conclusion.
+5. Task 4: Network Traffic Sources and Flows
+Network traffic sources
+Traffic can be observed from endpoints and intermediary devices.
+
+Endpoints include:
+- User workstations and laptops.
+- Servers.
+- Mobile and IoT devices.
+- Cloud virtual machines and workloads.
+Intermediary devices include:
+- Firewalls.
+- Routers.
+- Switches.
+- IDS/IPS devices.
+- Proxies.
+- Wireless access points.
+North-South and East-West traffic
+- North-South traffic: Communication between an internal network and an external network, such as the Internet.
+- East-West traffic: Communication between systems within an internal network or cloud environment.
+Both are important. Monitoring only traffic going to and from the Internet may miss suspicious communication between internal systems.
+Proxy and TLS inspection
+A proxy can establish one connection with a client and another with the destination server. Authorized TLS inspection may allow an organization to inspect traffic according to its security policy.
+
+TLS means Transport Layer Security.
+DNS resolution
+A device normally sends a DNS query to its configured resolver. The resolver may respond from its cache or forward the query to another DNS server.
+SMB and Kerberos
+In an Active Directory environment, Kerberos authentication uses tickets to provide access to services. This can be relevant when investigating access to SMB file shares. Analysts can correlate authentication records with file-sharing activity.
+6. Task 5: How Can We Observe Network Traffic?
+Different collection methods provide different levels of visibility.
+Logs
+Logs record selected events and metadata. They help with searching and timeline creation, but they do not normally contain every packet or the complete content of every communication.
+Full Packet Capture (FPC)
+Full Packet Capture records packets for later analysis. It can provide detailed evidence, but it requires suitable capture placement, storage capacity, retention planning, and access controls.
+Network TAP
+A Network TAP provides a copy of traffic from a network link to a monitoring system. Its placement determines which communications can be observed.
+Port Mirroring / SPAN
+Port mirroring is a switch feature that copies traffic from selected ports or VLANs to a monitoring port. It is a common way to provide traffic to an analysis tool.
+Logs vs packet capture vs flow records
+Method	Information provided	Common use
+Logs	Selected events and metadata	Event review and correlation
+Full Packet Capture	Packet-level details	Detailed traffic investigation
+NetFlow / IPFIX	Summarized flow information	Communication patterns and traffic volume
+Network flow technologies
+- NetFlow: A flow-export technology originally developed by Cisco.
+- IPFIX: An IETF standard for exporting IP flow information.
+Flow records are useful for understanding who communicated with whom, when, and how much data was transferred. They do not provide the same packet-level detail as full packet capture.
+Tools introduced or relevant to traffic analysis
+- Wireshark: Graphical packet analysis.
+- tcpdump: Command-line packet capture and inspection.
+- Zeek: Network security monitoring and protocol analysis.
+- Snort: Network intrusion detection and prevention.
+- Suricata: Network threat detection and monitoring.
+The tool should be selected based on the investigation question and available data.
+7. Practical Lab Scenario: Malicious PowerShell Download
+The practical scenario described a workstation user clicking a phishing link, which initiated an HTTP request to download a PowerShell file.
+Investigation objective
+- Identify an appropriate observation point for the workstation's web traffic.
+- Place the Network TAP according to the topology provided by the lab.
+- Inspect the relevant HTTP request and response.
+- Identify the response associated with the file download.
+- Treat the downloaded file as untrusted evidence and do not execute it.
+Screenshot evidence
+The screenshot below shows the network topology visible in the lab interface, including a firewall, router, switches, and endpoint groups.
+
+Evidence status: This screenshot documents the topology before successful Network TAP placement. It is not proof of a completed packet capture.
+
+Analyst observation
+The best tap location depends on the topology and which traffic must be observed. A shared upstream link may provide visibility into multiple systems, while a link closer to an endpoint provides a narrower view. The correct location should be selected based on the path taken by the target workstation's web traffic.
+8. Cloud Security Relevance
+The same network visibility concepts apply to cloud environments.
+
+Examples include:
+- AWS VPC Flow Logs: Provide information about IP traffic to and from network interfaces in a VPC.
+- AWS VPC Traffic Mirroring: Can mirror supported network interface traffic for monitoring and analysis.
+- Azure network and security logs: Help analysts investigate network activity in Azure environments.
+A Cloud SOC Analyst should understand the source, purpose, and limitations of each telemetry type and correlate network evidence with identity, endpoint, firewall, and SIEM data.
+9. Skills and Knowledge Practiced
+- Network Traffic Analysis fundamentals.
+- Network traffic sources and visibility.
+- DNS, HTTP, HTTPS, TCP, UDP, SMB, and ARP concepts.
+- TCP/IP model awareness.
+- North-South and East-West traffic.
+- Network TAP and port mirroring concepts.
+- Logs, packet capture, and flow records.
+- NetFlow and IPFIX awareness.
+- Defensive investigation and evidence documentation.
+- Cloud network telemetry awareness.
+10. Key Takeaways
+1. Network traffic provides valuable evidence for Blue Team investigations.
+2. Different protocols expose different types of information.
+3. DNS patterns can reveal suspicious activity, but require validation.
+4. North-South and East-West traffic both need consideration.
+5. Logs, packet captures, and flow records serve different purposes.
+6. TAP and SPAN are common methods for collecting network traffic.
+7. Network monitoring concepts also apply to AWS and Azure.
+8. Unknown downloaded scripts should be handled as evidence and not executed.
+11. Conclusion
+The TryHackMe Network Traffic Basics room provided an introduction to network analysis, observable traffic, network sources and flows, and traffic collection methods.
+
+These fundamentals support Blue Team and SOC work by helping analysts understand network behavior, investigate suspicious communication, and correlate evidence from different security tools.
+
+Network visibility is also an important foundation for Cloud Security Analyst roles, where cloud network telemetry must be interpreted alongside identity, endpoint, and SIEM data.
+Completion: TryHackMe room page supplied by the learner shows 100% completed.
+
+Portfolio evidence note: Add a screenshot of the successful packet view or final lab result if you want to document the practical scenario as completed. Keep evidence status accurate and do not claim packet capture or a flag unless verified.
