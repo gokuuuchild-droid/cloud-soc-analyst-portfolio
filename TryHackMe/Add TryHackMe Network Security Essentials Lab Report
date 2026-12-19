@@ -1,0 +1,130 @@
+# Network Security Essentials | Network Defense & SOC Investigation
+
+## 1. Overview
+
+**Platform:** TryHackMe  
+**Room:** Network Security Essentials  
+**Category:** Network Security / Blue Team  
+**Focus:** Network Monitoring, Threat Detection and Security Log Analysis  
+**Status:** Completed
+
+## 2. Executive Summary
+
+This practical learning exercise focused on understanding how network security controls protect an organization's infrastructure and how security analysts investigate suspicious network activity.
+
+The room covered network perimeter security, firewall monitoring, Web Application Firewalls (WAF), Virtual Private Network (VPN) security, Intrusion Detection Systems (IDS), and network-based threat investigation.
+
+I also explored how different security events can be connected to identify suspicious reconnaissance, authentication attacks, lateral movement, Command and Control (C2) communication, and potential data exfiltration.
+
+## 3. Key Areas of Learning
+
+### Network Perimeter Security
+- Understood the purpose of a network perimeter.
+- Learned how security controls protect internal infrastructure.
+- Explored the importance of monitoring inbound and outbound traffic.
+- Understood trusted and untrusted network boundaries.
+
+### Firewall Log Analysis
+- Learned to examine firewall events.
+- Identified the importance of source and destination IP addresses.
+- Studied network scanning and reconnaissance indicators.
+- Understood how firewall logs support security investigations.
+
+### Web Application Firewall (WAF)
+- Learned how WAFs protect web applications.
+- Explored blocked web attack events.
+- Understood the importance of identifying repeated malicious requests and suspicious source addresses.
+
+### VPN Security
+- Studied VPN authentication and remote access monitoring.
+- Learned to distinguish failed and successful login events.
+- Explored suspicious authentication patterns and account targeting.
+- Understood the importance of monitoring assigned internal IP addresses.
+
+### IDS Monitoring
+- Learned how Intrusion Detection Systems identify suspicious network activity.
+- Explored network alerts and suspicious communication patterns.
+- Studied beaconing behaviour and potential C2 communication.
+- Understood how IDS alerts help analysts investigate threats.
+
+## 4. Threat Detection Concepts
+
+| Security Activity | What I Learned |
+|---|---|
+| Reconnaissance | Identifying information-gathering and network scanning activity |
+| Brute Force | Recognizing repeated authentication failures |
+| Lateral Movement | Understanding suspicious communication between internal systems |
+| SMB Traffic | Recognizing SMB-related network activity |
+| C2 Communication | Identifying suspicious communication with external infrastructure |
+| Beaconing | Understanding repeated communication patterns |
+| Data Exfiltration | Recognizing potential unauthorized outbound data transfers |
+
+## 5. SOC Analyst Investigation Approach
+
+During the investigation exercises, I developed an understanding of how to approach network security alerts:
+
+1. Identify the suspicious activity.
+2. Review the relevant firewall, VPN, WAF or IDS logs.
+3. Examine source and destination IP addresses.
+4. Check timestamps and event patterns.
+5. Identify potentially affected internal hosts.
+6. Correlate related security events.
+7. Document findings and assess potential impact.
+8. Recommend appropriate escalation and containment for confirmed incidents.
+
+## 6. Practical Skills Developed
+
+- Network security fundamentals
+- Firewall log interpretation
+- VPN authentication monitoring
+- WAF security concepts
+- IDS alert investigation
+- IP address analysis
+- Network reconnaissance detection
+- C2 communication awareness
+- Lateral movement detection concepts
+- Data exfiltration investigation concepts
+- Security event correlation
+- SOC investigation documentation
+
+## 7. Analyst Observations
+
+One important lesson from this exercise is that individual security events should not always be investigated in isolation.
+
+For example, repeated reconnaissance activity, suspicious VPN authentication attempts, unusual internal SMB connections, and external beaconing may represent different stages of a larger security incident.
+
+Correlating these events can help a SOC analyst build a clearer picture of suspicious activity and determine whether further investigation or escalation is required.
+
+## 8. Defensive Recommendations
+
+Based on the security concepts covered, the following defensive practices are important:
+
+- Monitor firewall and IDS alerts continuously.
+- Apply appropriate network segmentation.
+- Enforce multi-factor authentication for remote access.
+- Investigate repeated VPN authentication failures.
+- Restrict unnecessary SMB access between internal systems.
+- Monitor unusual outbound network communication.
+- Maintain centralized security logs.
+- Correlate events across network security tools.
+- Follow an established incident response process.
+
+## 9. Key Takeaways
+
+This room strengthened my understanding of how network security technologies work together to protect enterprise environments.
+
+I learned that effective security monitoring requires more than simply reviewing individual alerts. Analysts must understand network behaviour, identify suspicious patterns, correlate evidence, and document their findings clearly.
+
+These concepts are particularly relevant to Blue Team operations, SOC monitoring, and cloud security.
+
+## 10. Conclusion
+
+Completing TryHackMe's Network Security Essentials room helped strengthen my foundation in network defense and security monitoring.
+
+The knowledge gained from firewall, WAF, VPN, and IDS concepts provides a useful foundation for progressing toward more advanced SOC investigations and cloud security monitoring.
+
+**Learning Path:** Blue Team → SOC Analysis → Cloud Security
+
+---
+
+**Disclaimer:** This document summarizes educational concepts and investigation techniques studied in a controlled TryHackMe lab. It does not represent a real-world incident investigation or independently verified production security findings.
