@@ -1,0 +1,120 @@
+# TryHackMe: Network Discovery Detection
+
+**Platform:** TryHackMe  
+**Category:** Cyber Security | Blue Team | Network Security  
+**Focus:** Network Discovery, Network Scanning & SOC Detection  
+**Difficulty:** Beginner  
+**Status:** Completed
+
+---
+
+## 1. Overview
+
+This lab focused on understanding how attackers discover network assets and how SOC analysts identify suspicious network scanning activity through security logs.
+
+The practical exercises covered different network discovery techniques, firewall log analysis, and scan identification using Kibana and Zeek connection logs.
+
+## 2. Learning Objectives
+
+- Understand network discovery and its purpose.
+- Differentiate between internal and external scanning.
+- Identify horizontal and vertical port scanning.
+- Understand ICMP Ping Sweeps.
+- Understand TCP SYN and UDP scanning.
+- Analyse firewall logs using Kibana.
+- Identify suspicious source IP addresses.
+- Understand Zeek connection states.
+- Reduce false positives by identifying authorised network scanners.
+
+## 3. Technical Concepts Covered
+
+### Network Discovery
+Network discovery helps identify active hosts, exposed ports, running services, operating systems, and service versions.
+
+### Internal vs External Scanning
+- **External scanning:** Traffic originates outside the organisation and targets internal or public-facing assets.
+- **Internal scanning:** Traffic originates inside the organisation and targets other internal assets. This can indicate an attacker has gained an internal foothold.
+
+### Horizontal Scanning
+A single source scans the same destination port across multiple IP addresses.
+
+### Vertical Scanning
+A single source scans multiple ports on one destination IP address.
+
+### Ping Sweep
+Uses ICMP requests to identify active hosts across a network.
+
+### TCP SYN Scan
+Uses TCP connection initiation behaviour to identify accessible ports without completing a normal TCP connection.
+
+### UDP Scan
+Uses UDP requests and observes responses, including ICMP port-unreachable messages, to determine port status.
+
+## 4. Tools & Technologies
+
+- TryHackMe Lab Environment
+- Kibana Discover
+- Elastic Stack
+- Zeek Network Monitoring
+- Firewall Logs
+- ICMP, TCP and UDP
+- Linux Fundamentals
+
+## 5. Practical Investigation
+
+During the practical exercise, I analysed network security logs and explored how different scanning techniques appear in monitoring systems.
+
+The investigation included:
+
+1. Reviewing firewall log entries.
+2. Identifying source and destination IP addresses.
+3. Examining network protocols and destination ports.
+4. Understanding Zeek connection-state values.
+5. Distinguishing scanning behaviour from normal network traffic.
+6. Identifying potential UDP and ICMP scanning activity.
+
+## 6. Investigation Findings
+
+| Investigation | Result |
+|---|---|
+| Ping Sweep Source IP | [Add verified IP] |
+| TCP Scan Type | TCP SYN Scan |
+| UDP Scanning Detected | [Add verified Y/N] |
+| Zeek Connection State | S0 |
+
+**Analyst Note:** Zeek connection state S0 indicates an attempted connection where no response was observed. This behaviour is consistent with TCP SYN scanning activity.
+
+## 7. SOC Analyst Perspective
+
+From a SOC analyst's perspective, network discovery activity requires proper investigation before classifying it as malicious.
+
+Important considerations include:
+
+- Verify whether the scanning source is authorised.
+- Check whether the source IP belongs to an internal or external network.
+- Correlate repeated connection attempts.
+- Investigate unusual access patterns.
+- Escalate suspicious internal scanning for further investigation.
+- Maintain approved scanner allowlists to reduce unnecessary security alerts.
+
+## 8. Key Takeaways
+
+This lab improved my understanding of network reconnaissance and practical log analysis.
+
+I learned how different scanning techniques work, how their behaviour appears in network logs, and how security monitoring tools can help identify suspicious activity.
+
+The knowledge gained is relevant to SOC operations, network security monitoring, threat detection, and cloud security fundamentals.
+
+## 9. Completion
+
+**Status:** Successfully completed.
+
+**Learning Path:** TryHackMe - Network Discovery Detection
+
+**Career Relevance:** Cloud Security Analyst | SOC Analyst | Blue Team
+
+---
+
+*This report documents my learning and practical investigation experience in a controlled TryHackMe lab environment.*
+
+**Reference:** https://tryhackme.com/room/networkdiscoverydetection
