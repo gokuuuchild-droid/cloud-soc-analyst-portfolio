@@ -1,0 +1,115 @@
+# TryHackMe: Web Security Essentials
+
+**Platform:** TryHackMe  
+**Room:** Web Security Essentials  
+**Completion Date:** 27 December 2026  
+**Status:** Completed  
+**Focus:** Web Application Security, Web Server Security, Host Machine Security
+
+## 1. Executive Summary
+
+Successfully completed the TryHackMe Web Security Essentials room, focusing on fundamental security controls required to protect web applications, web servers, and host machines.
+
+The exercise demonstrated how multiple security layers work together to reduce security risks and protect an organization's infrastructure.
+
+## 2. Security Areas Covered
+
+### 2.1 Web Application Security
+
+**Key Concept: Access Control**
+
+Access control ensures that users can only access information and resources permitted by their assigned privileges.
+
+**Security Objective:**
+- Prevent unauthorized access to administrative dashboards.
+- Restrict users to appropriate data and functionality.
+- Apply access permissions according to user roles.
+
+**Key Learning:** Proper access control reduces the risk of unauthorized access to sensitive application resources.
+
+### 2.2 Web Server Security
+
+**Key Concept: System Hardening**
+
+System hardening involves reducing the attack surface by disabling unnecessary services and restricting unnecessary ports.
+
+**Security Objective:**
+- Reduce unnecessary exposed services.
+- Minimize potential entry points.
+- Improve the overall security configuration of web servers.
+
+**Key Learning:** A properly hardened server has fewer unnecessary services and potential exposure points.
+
+### 2.3 Host Machine Security
+
+**Key Concept: Endpoint Protection**
+
+Antivirus (AV) tools help identify malicious files and suspicious behavior on host machines.
+
+**Security Objective:**
+- Detect potentially malicious files.
+- Monitor suspicious host activity.
+- Improve endpoint security visibility.
+
+**Key Learning:** Endpoint protection provides an additional security layer against malicious files and behavior.
+
+## 3. Security Analysis
+
+The exercise reinforced the importance of a layered security approach.
+
+| Security Layer | Security Control |
+|---|---|
+| Web Application | Access Control |
+| Web Server | System Hardening |
+| Host Machine | Antivirus Protection |
+
+These controls address different areas of an organization's attack surface and should work together as part of a broader security strategy.
+
+## 4. SOC Analyst Perspective
+
+From a Blue Team and SOC perspective, these concepts are relevant to monitoring and security operations.
+
+A SOC analyst should understand:
+
+- Unauthorized access attempts against web applications.
+- Unnecessary exposed services and server configurations.
+- Suspicious files and endpoint behavior.
+- The importance of combining application, server, and endpoint security.
+
+These concepts provide a foundation for understanding how security controls help prevent and detect potential threats.
+
+## 5. Practical Learning Outcomes
+
+After completing this room, I strengthened my understanding of:
+
+1. Access control and authorization principles.
+2. Web server hardening.
+3. Endpoint protection and antivirus functionality.
+4. Defense-in-depth security principles.
+5. The relationship between application, server, and host security.
+
+## 6. Completion Evidence
+
+**TryHackMe Room:** Web Security Essentials
+
+**Completion Flag:** `THM{the_final_security_layer!}`
+
+**Evidence Screenshots:**
+- `web-security-essentials-01.png`
+- `web-security-essentials-02.png`
+
+Both screenshots document the room's security exercises and successful completion.
+
+## 7. Final Assessment
+
+This room provided practical exposure to three important security layers: web applications, web servers, and host machines.
+
+Understanding these controls is an important foundation for progressing toward Security Operations Center (SOC) analysis and Cloud Security.
+
+**Learning Platform:** TryHackMe  
+**Portfolio Track:** Cloud Security Analyst / Blue Team  
+**Result:** Successfully Completed
+
+---
+
+*This report documents my learning and completion of the TryHackMe Web Security Essentials room.*
